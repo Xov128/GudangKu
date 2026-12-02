@@ -70,7 +70,7 @@ $$\text{Modal Baru} = \frac{(\text{Stok Lama} \times \text{Modal Lama}) + \text{
 
 ### 1. Masuk ke Folder Proyek
 ```bash
-cd "C:\Users\kopla\.gemini\antigravity\scratch\gudangku"
+cd lokasiFilenya
 ```
 
 ### 2. Jalankan Server Laravel
