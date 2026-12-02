@@ -1,30 +1,58 @@
 <?php
 
+use App\Http\Controllers\AiAssistantController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BarangController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PenjualanController;
+use App\Http\Controllers\StokKeluarController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+// Authentication Routes (Guest)
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
 });
 
-Route::get('/menu', function(){
-    return view('menu');
-});
+// Authenticated Routes (Protected by Login)
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::get('/mahasiswa/{nama}', function($nama){
-    return "Halo Nama saya $nama";
-});
+    // 1. Dashboard
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-Route::prefix('/binusian') -> group(function(){
-    Route::get('/', function(){
-        
+    // 2. Stok Barang & Restock WAC
+    Route::prefix('barang')->name('barang.')->group(function () {
+        Route::get('/', [BarangController::class, 'index'])->name('index');
+        Route::post('/', [BarangController::class, 'store'])->name('store');
+        Route::put('/{barang}', [BarangController::class, 'update'])->name('update');
+        Route::delete('/{barang}', [BarangController::class, 'destroy'])->name('destroy');
+        Route::post('/{barang}/restock', [BarangController::class, 'restock'])->name('restock');
+        Route::get('/logs/history', [BarangController::class, 'logs'])->name('logs');
     });
 
-    Route::get('/dosen', function(){
-        return "Saya dosen";
+    // 3. Penjualan & Kasir POS (FEFO)
+    Route::prefix('penjualan')->name('penjualan.')->group(function () {
+        Route::get('/pos', [PenjualanController::class, 'index'])->name('pos');
+        Route::post('/checkout', [PenjualanController::class, 'checkout'])->name('checkout');
+        Route::get('/history', [PenjualanController::class, 'history'])->name('history');
+        Route::get('/{penjualan}', [PenjualanController::class, 'show'])->name('show');
+        Route::post('/{penjualan}/cancel', [PenjualanController::class, 'cancel'])->name('cancel');
+        Route::post('/{penjualan}/lunas', [PenjualanController::class, 'lunasKasbon'])->name('lunas');
     });
 
-    Route::get('/Mahasiswa', function(){
-        return "Saya Mahasiswa";
+    // Shortcut ke Kasir POS
+    Route::get('/pos', [PenjualanController::class, 'index'])->name('pos');
+
+    // 4. Stok Keluar Lainnya / Kerugian & Pemakaian Pribadi
+    Route::prefix('stok-keluar')->name('stok-keluar.')->group(function () {
+        Route::get('/', [StokKeluarController::class, 'index'])->name('index');
+        Route::post('/', [StokKeluarController::class, 'store'])->name('store');
+        Route::delete('/{stokKeluar}', [StokKeluarController::class, 'destroy'])->name('destroy');
     });
 
+    // 5. Chat AI Assistant
+    Route::post('/api/ai-chat', [AiAssistantController::class, 'query'])->name('ai.query');
 });
