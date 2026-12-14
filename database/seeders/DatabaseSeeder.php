@@ -3,23 +3,24 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
      * Seed the application's database.
+     * Mulai bersih dari 0: hanya membuat 1 akun bawaan untuk login pertama kali.
+     * Semua tabel barang, stok, dan transaksi berawal dari 0 data.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@gudangku.com'],
+            [
+                'name' => 'Pemilik Toko',
+                'password' => Hash::make('admin123'),
+            ]
+        );
     }
 }
