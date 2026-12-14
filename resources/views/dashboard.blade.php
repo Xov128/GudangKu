@@ -63,14 +63,22 @@
             <div id="boxCustomDate" class="{{ $periode === 'kustom' ? 'flex' : 'hidden' }} flex-col sm:flex-row items-center gap-2 w-full md:w-auto text-xs">
                 <div class="flex items-center gap-1.5 w-full sm:w-auto">
                     <span class="text-gray-500 font-medium">Dari:</span>
+<<<<<<< HEAD
                     <input type="date" id="inpTglMulai" name="tgl_mulai" value="{{ request('tgl_mulai', $tglMulaiInput ?? now()->subDays(30)->toDateString()) }}" 
                            onchange="syncPdfLink()"
+=======
+                    <input type="date" name="tgl_mulai" value="{{ request('tgl_mulai', now()->subDays(30)->toDateString()) }}" 
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                            class="py-1.5 px-3 border border-gray-300 rounded-xl bg-white focus:outline-none font-medium">
                 </div>
                 <div class="flex items-center gap-1.5 w-full sm:w-auto">
                     <span class="text-gray-500 font-medium">S/D:</span>
+<<<<<<< HEAD
                     <input type="date" id="inpTglAkhir" name="tgl_akhir" value="{{ request('tgl_akhir', $tglAkhirInput ?? now()->toDateString()) }}" 
                            onchange="syncPdfLink()"
+=======
+                    <input type="date" name="tgl_akhir" value="{{ request('tgl_akhir', now()->toDateString()) }}" 
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                            class="py-1.5 px-3 border border-gray-300 rounded-xl bg-white focus:outline-none font-medium">
                 </div>
                 <button type="submit" class="px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white font-extrabold rounded-xl transition w-full sm:w-auto">
@@ -78,6 +86,7 @@
                 </button>
             </div>
 
+<<<<<<< HEAD
             <div class="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
                 <div class="text-xs text-gray-500 font-semibold flex items-center gap-1">
                     <span class="w-2 h-2 rounded-full bg-brand-600"></span>
@@ -89,6 +98,11 @@
                     <i data-lucide="file-down" class="w-4 h-4"></i>
                     <span>Unduh Laporan PDF</span>
                 </a>
+=======
+            <div class="text-xs text-gray-500 font-semibold self-start md:self-auto flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+                <span>Periode Aktif: <strong class="text-gray-800">{{ $labelPeriode }}</strong></span>
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
             </div>
 
         </form>
@@ -269,12 +283,17 @@
                     </div>
                 </div>
 
+<<<<<<< HEAD
                 <!-- Custom Bar Chart Visualizer (Horizontal Scroll Rapi untuk Rentang Panjang) -->
+=======
+                <!-- Custom Bar Chart Visualizer -->
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                 <div class="mt-6">
                     @php
                         $omzetValues = array_column($chartData, 'omzet');
                         $maxVal = count($omzetValues) > 0 ? max(array_merge($omzetValues, [100000])) : 100000;
                     @endphp
+<<<<<<< HEAD
                     <div class="overflow-x-auto pb-3">
                         <div class="min-w-max h-64 flex items-end gap-3 pt-12 border-b border-gray-200 px-1">
                             @foreach($chartData as $cd)
@@ -303,6 +322,30 @@
                                 </div>
                             @endforeach
                         </div>
+=======
+                    <div class="h-52 flex items-end justify-between gap-1.5 pt-6 border-b border-gray-200 overflow-x-auto pb-1">
+                        @foreach($chartData as $cd)
+                            @php
+                                $heightOmzet = $maxVal > 0 ? round(($cd['omzet'] / $maxVal) * 100) : 0;
+                                $heightUntung = $maxVal > 0 ? round(($cd['untung'] / $maxVal) * 100) : 0;
+                            @endphp
+                            <div class="flex-1 min-w-[28px] flex flex-col items-center h-full justify-end group relative">
+                                <!-- Tooltip -->
+                                <div class="absolute -top-12 bg-gray-900 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10 shadow">
+                                    {{ $cd['label'] }}<br>
+                                    Omzet: Rp {{ number_format($cd['omzet'], 0, ',', '.') }}<br>
+                                    Untung: Rp {{ number_format($cd['untung'], 0, ',', '.') }}
+                                </div>
+                                <div class="w-full flex items-end justify-center gap-1 h-full">
+                                    <!-- Bar Omzet -->
+                                    <div style="height: {{ max($heightOmzet, 4) }}%" class="w-1/2 max-w-[20px] bg-emerald-600 rounded-t transition-all"></div>
+                                    <!-- Bar Untung -->
+                                    <div style="height: {{ max($heightUntung, 2) }}%" class="w-1/2 max-w-[20px] bg-amber-500 rounded-t transition-all"></div>
+                                </div>
+                                <span class="text-[10px] text-gray-500 mt-2 font-medium truncate max-w-full text-center">{{ $cd['label'] }}</span>
+                            </div>
+                        @endforeach
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                     </div>
                 </div>
             </div>
@@ -448,6 +491,7 @@
 
 @push('scripts')
 <script>
+<<<<<<< HEAD
     function syncPdfLink() {
         const periode = document.getElementById('selPeriode').value;
         const params = new URLSearchParams({ periode });
@@ -463,6 +507,10 @@
     function toggleCustomDate(val) {
         const box = document.getElementById('boxCustomDate');
         syncPdfLink();
+=======
+    function toggleCustomDate(val) {
+        const box = document.getElementById('boxCustomDate');
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
         if (val === 'kustom') {
             box.classList.remove('hidden');
             box.classList.add('flex');

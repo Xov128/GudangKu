@@ -350,6 +350,7 @@ class GudangkuTest extends TestCase
         // Coba hapus barang yang sudah terjual
         $resDelete = $this->actingAs($this->user)->delete(route('barang.destroy', $telur->id));
         $resDelete->assertRedirect(route('barang.index'));
+<<<<<<< HEAD
         $resDelete->assertSessionHas('error');
 
         $telur->refresh();
@@ -435,6 +436,12 @@ class GudangkuTest extends TestCase
         $response->assertStatus(200);
         $this->assertStringContainsString('application/pdf', $response->headers->get('content-type'));
         $this->assertStringStartsWith('%PDF-', $response->getContent());
+=======
+        
+        $telur->refresh();
+        // Barang tetap tersimpan di database untuk menjaga keutuhan riwayat struk, tetapi statusnya nonaktif
+        $this->assertFalse($telur->is_active);
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
     }
 
     public function test_user_can_delete_stok_keluar_and_restore_physical_stock(): void

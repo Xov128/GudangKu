@@ -4,7 +4,10 @@ use App\Http\Controllers\AiAssistantController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\DashboardController;
+<<<<<<< HEAD
 use App\Http\Controllers\LaporanController;
+=======
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
 use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\StokKeluarController;
 use Illuminate\Support\Facades\Route;
@@ -54,9 +57,13 @@ Route::middleware('auth')->group(function () {
         Route::delete('/{stokKeluar}', [StokKeluarController::class, 'destroy'])->name('destroy');
     });
 
+<<<<<<< HEAD
     // 5. Laporan Keuangan PDF Otomatis
     Route::get('/laporan/keuangan/pdf', [LaporanController::class, 'keuanganPdf'])->name('laporan.keuangan.pdf');
 
     // 6. Chat AI Assistant
+=======
+    // 5. Chat AI Assistant
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
     Route::post('/api/ai-chat', [AiAssistantController::class, 'query'])->name('ai.query');
 });

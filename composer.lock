@@ -7,6 +7,7 @@
     "content-hash": "d991a820548f3cef2656075dc1939003",
     "packages": [
         {
+<<<<<<< HEAD
             "name": "barryvdh/laravel-dompdf",
             "version": "v3.1.2",
             "source": {
@@ -93,6 +94,17 @@
             },
             "dist": {
                 "type": "zip",
+=======
+            "name": "brick/math",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/brick/math.git",
+                "reference": "2effe05d2177c451b86c6a073196a4034c02f211"
+            },
+            "dist": {
+                "type": "zip",
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                 "url": "https://api.github.com/repos/brick/math/zipball/2effe05d2177c451b86c6a073196a4034c02f211",
                 "reference": "2effe05d2177c451b86c6a073196a4034c02f211",
                 "shasum": ""
@@ -458,6 +470,7 @@
             "time": "2026-10-01T06:59:29+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "dompdf/dompdf",
             "version": "v3.1.6",
             "source": {
@@ -622,6 +635,17 @@
             },
             "dist": {
                 "type": "zip",
+=======
+            "name": "dragonmantank/cron-expression",
+            "version": "v3.6.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/dragonmantank/cron-expression.git",
+                "reference": "4189372ffeff09bf14f731f67a9de90c7b413ebe"
+            },
+            "dist": {
+                "type": "zip",
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                 "url": "https://api.github.com/repos/dragonmantank/cron-expression/zipball/4189372ffeff09bf14f731f67a9de90c7b413ebe",
                 "reference": "4189372ffeff09bf14f731f67a9de90c7b413ebe",
                 "shasum": ""
@@ -2273,6 +2297,7 @@
             "time": "2026-11-04T12:45:07+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "masterminds/html5",
             "version": "2.13.0",
             "source": {
@@ -2350,6 +2375,17 @@
             },
             "dist": {
                 "type": "zip",
+=======
+            "name": "monolog/monolog",
+            "version": "3.13.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Seldaek/monolog.git",
+                "reference": "1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac"
+            },
+            "dist": {
+                "type": "zip",
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                 "url": "https://api.github.com/repos/Seldaek/monolog/zipball/1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac",
                 "reference": "1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac",
                 "shasum": ""
@@ -3573,6 +3609,7 @@
             "time": "2026-11-14T23:23:20+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "sabberworm/php-css-parser",
             "version": "v9.5.0",
             "source": {
@@ -3660,6 +3697,17 @@
             },
             "dist": {
                 "type": "zip",
+=======
+            "name": "symfony/clock",
+            "version": "v8.1.9",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/clock.git",
+                "reference": "945ea3b64d6da9c1c2c354fe5c07b27455df6442"
+            },
+            "dist": {
+                "type": "zip",
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                 "url": "https://api.github.com/repos/symfony/clock/zipball/945ea3b64d6da9c1c2c354fe5c07b27455df6442",
                 "reference": "945ea3b64d6da9c1c2c354fe5c07b27455df6442",
                 "shasum": ""

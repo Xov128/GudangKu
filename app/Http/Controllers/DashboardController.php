@@ -53,6 +53,7 @@ class DashboardController extends Controller
                 break;
 
             case 'semua':
+<<<<<<< HEAD
                 $firstTrxDate = Penjualan::where('user_id', $userId)
                     ->where('status_transaksi', 'selesai')
                     ->min('tgl_transaksi');
@@ -65,10 +66,15 @@ class DashboardController extends Controller
                 $endDate = $lastTrxDate && Carbon::parse($lastTrxDate)->gt(Carbon::now())
                     ? Carbon::parse($lastTrxDate)->endOfDay()
                     : Carbon::now()->endOfDay();
+=======
+                $startDate = Carbon::create(2020, 1, 1)->startOfDay();
+                $endDate = Carbon::now()->addYear()->endOfDay();
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                 $labelPeriode = 'Semua Waktu';
                 break;
 
             case 'kustom':
+<<<<<<< HEAD
                 try {
                     $tglMulai = $request->filled('tgl_mulai')
                         ? Carbon::parse($request->input('tgl_mulai'))->startOfDay()
@@ -92,6 +98,10 @@ class DashboardController extends Controller
                     $tglMulai = $tempStart;
                 }
 
+=======
+                $tglMulai = $request->input('tgl_mulai') ? Carbon::parse($request->input('tgl_mulai'))->startOfDay() : Carbon::today()->subDays(30)->startOfDay();
+                $tglAkhir = $request->input('tgl_akhir') ? Carbon::parse($request->input('tgl_akhir'))->endOfDay() : Carbon::today()->endOfDay();
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                 $startDate = $tglMulai;
                 $endDate = $tglAkhir;
                 $labelPeriode = $startDate->translatedFormat('d M Y') . ' s/d ' . $endDate->translatedFormat('d M Y');
@@ -156,10 +166,18 @@ class DashboardController extends Controller
             ->take(6)
             ->get();
 
+<<<<<<< HEAD
         // 3. Data Grafik Penjualan & Untung (Mendukung rentang harian, bulanan lintas tahun, hingga tahunan tanpa batas 1 tahun)
         $chartData = [];
         $totalDays = (int) $startDate->copy()->startOfDay()->diffInDays($endDate->copy()->startOfDay()) + 1;
 
+=======
+        // 3. Data Grafik Penjualan & Untung (Tren yang Menyesuaikan Pilihan)
+        // Jika periode hari_ini atau kemarin -> tampilkan tren 7 hari terakhir agar grafik tetap informatif
+        // Jika periode bulan_ini atau bulan_lalu -> tampilkan per tanggal dalam bulan tersebut
+        // Jika tahun_ini -> tampilkan per bulan
+        $chartData = [];
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
         if (in_array($periode, ['hari_ini', 'kemarin', '7_hari'])) {
             for ($i = 6; $i >= 0; $i--) {
                 $date = Carbon::today()->subDays($i);
@@ -183,6 +201,7 @@ class DashboardController extends Controller
                 ];
             }
             $chartTitle = 'Tren 7 Hari Terakhir';
+<<<<<<< HEAD
         } elseif ($totalDays <= 31) {
             // Rentang <= 31 hari: tampilkan per tanggal (harian)
             $cursor = $startDate->copy()->startOfDay();
@@ -195,6 +214,16 @@ class DashboardController extends Controller
                 $label = in_array($periode, ['bulan_ini', 'bulan_lalu'])
                     ? 'Tgl ' . $cursor->format('d')
                     : $cursor->translatedFormat('d M');
+=======
+        } elseif (in_array($periode, ['bulan_ini', 'bulan_lalu'])) {
+            $daysInMonth = $endDate->day;
+            for ($d = 1; $d <= $daysInMonth; $d++) {
+                $date = $startDate->copy()->addDays($d - 1);
+                if ($date->isFuture()) break;
+
+                $dateStr = $date->toDateString();
+                $label = $date->format('d');
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
 
                 $omzet = Penjualan::where('user_id', $userId)
                     ->whereDate('tgl_transaksi', $dateStr)
@@ -207,6 +236,7 @@ class DashboardController extends Controller
                     ->sum('total_keuntungan');
 
                 $chartData[] = [
+<<<<<<< HEAD
                     'label' => $label,
                     'omzet' => (float) $omzet,
                     'untung' => (float) $untung,
@@ -262,21 +292,53 @@ class DashboardController extends Controller
 
                 $omzet = Penjualan::where('user_id', $userId)
                     ->whereBetween('tgl_transaksi', [$yearStart, $yearEnd])
-                    ->where('status_transaksi', 'selesai')
-                    ->sum('total_belanja');
-
-                $untung = Penjualan::where('user_id', $userId)
-                    ->whereBetween('tgl_transaksi', [$yearStart, $yearEnd])
-                    ->where('status_transaksi', 'selesai')
-                    ->sum('total_keuntungan');
-
-                $chartData[] = [
-                    'label' => 'Thn ' . $y,
+=======
+                    'label' => 'Tgl ' . $label,
                     'omzet' => (float) $omzet,
                     'untung' => (float) $untung,
                 ];
             }
+            $chartTitle = 'Tren Penjualan & Untung ' . $labelPeriode;
+        } else {
+            // Tahun ini atau Semua: per bulan
+            for ($m = 1; $m <= 12; $m++) {
+                $monthDate = Carbon::create($startDate->year, $m, 1);
+                if ($monthDate->isFuture()) break;
+
+                $label = $monthDate->translatedFormat('M');
+
+                $omzet = Penjualan::where('user_id', $userId)
+                    ->whereYear('tgl_transaksi', $startDate->year)
+                    ->whereMonth('tgl_transaksi', $m)
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
+                    ->where('status_transaksi', 'selesai')
+                    ->sum('total_belanja');
+
+                $untung = Penjualan::where('user_id', $userId)
+<<<<<<< HEAD
+                    ->whereBetween('tgl_transaksi', [$yearStart, $yearEnd])
+=======
+                    ->whereYear('tgl_transaksi', $startDate->year)
+                    ->whereMonth('tgl_transaksi', $m)
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
+                    ->where('status_transaksi', 'selesai')
+                    ->sum('total_keuntungan');
+
+                $chartData[] = [
+<<<<<<< HEAD
+                    'label' => 'Thn ' . $y,
+=======
+                    'label' => $label,
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
+                    'omzet' => (float) $omzet,
+                    'untung' => (float) $untung,
+                ];
+            }
+<<<<<<< HEAD
             $chartTitle = 'Tren Tahunan Penjualan & Untung (' . $startYear . ' - ' . $endYear . ')';
+=======
+            $chartTitle = 'Tren Penjualan & Untung Tahun ' . $startDate->year;
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
         }
 
         // 4. Top 5 Barang Terlaris di Periode Terpilih
@@ -312,6 +374,7 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+<<<<<<< HEAD
         $tglMulaiInput = $startDate->toDateString();
         $tglAkhirInput = $endDate->toDateString();
 
@@ -320,6 +383,11 @@ class DashboardController extends Controller
             'labelPeriode',
             'tglMulaiInput',
             'tglAkhirInput',
+=======
+        return view('dashboard', compact(
+            'periode',
+            'labelPeriode',
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
             'penjualanPeriode',
             'untungPeriode',
             'transaksiCount',

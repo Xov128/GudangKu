@@ -71,6 +71,7 @@
         </div>
     </div>
 
+<<<<<<< HEAD
     <!-- Peringatan Kebijakan Hapus Barang -->
     <div class="bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-2xl flex items-start gap-2.5 text-sm shadow-sm">
         <i data-lucide="info" class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5"></i>
@@ -79,6 +80,8 @@
         </p>
     </div>
 
+=======
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
     <!-- Products Table -->
     <div class="bg-white rounded-2xl border border-cream-200 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
@@ -189,8 +192,13 @@
                             <td class="py-4 px-4 text-right">
                                 <div class="flex items-center justify-end gap-1.5">
                                     <!-- Tombol Restock -->
+<<<<<<< HEAD
                                     <button onclick="openRestockModal({{ $barang->id }}, '{{ addslashes($barang->nama) }}', '{{ addslashes($barang->satuan_beli) }}', '{{ addslashes($barang->satuan_jual) }}', {{ $barang->konversi_qty }}, {{ $barang->average_cost }}, {{ $barang->stok_total }})" 
                                             class="px-2.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-bold text-xs flex items-center gap-1 shadow-sm transition">
+=======
+                                    <button onclick="openRestockModal({{ $barang->id }}, '{{ addslashes($barang->nama) }}', '{{ $barang->satuan_beli }}', '{{ $barang->satuan_jual }}', {{ $barang->konversi_qty }}, {{ $barang->average_cost }})" 
+                                            class="px-2.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-bold text-[11px] flex items-center gap-1 shadow-sm transition">
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                                         <i data-lucide="package-plus" class="w-3.5 h-3.5"></i>
                                         <span>Restock</span>
                                     </button>
@@ -203,6 +211,7 @@
                                     </button>
 
                                     <!-- Tombol Hapus -->
+<<<<<<< HEAD
                                     @if(($barang->penjualan_items_count ?? 0) > 0)
                                         <button type="button"
                                                 onclick="peringatanTidakBisaHapus('{{ addslashes($barang->nama) }}', {{ $barang->penjualan_items_count }})"
@@ -220,6 +229,16 @@
                                             </button>
                                         </form>
                                     @endif
+=======
+                                    <form method="POST" action="{{ route('barang.destroy', $barang->id) }}" 
+                                          onsubmit="return confirm('Apakah Anda yakin ingin menghapus barang ini?')" class="inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="p-1.5 bg-gray-100 hover:bg-red-50 text-gray-500 hover:text-red-600 rounded-lg transition" title="Hapus Barang">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </form>
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                                 </div>
                             </td>
                         </tr>
@@ -268,6 +287,7 @@
             
             <!-- Scrollable Body -->
             <div class="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto flex-1">
+<<<<<<< HEAD
                 <datalist id="kategoriOptions">
                     <option value="Sembako">
                     <option value="Makanan">
@@ -310,6 +330,8 @@
                     <option value="Liter">
                 </datalist>
 
+=======
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block font-bold text-gray-700 mb-1">Kode / Barcode Barang *</label>
@@ -319,7 +341,11 @@
                     </div>
                     <div>
                         <label class="block font-bold text-gray-700 mb-1">Kategori Barang *</label>
+<<<<<<< HEAD
                         <input type="text" name="kategori" required placeholder="cth: Sembako, Mie, Rokok, Minuman" list="kategoriOptions"
+=======
+                        <input type="text" name="kategori" required placeholder="cth: Sembako, Mie, Rokok, Minuman" 
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                                class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
                     </div>
                 </div>
@@ -349,7 +375,10 @@
                             <label class="block text-gray-700 mb-1 font-bold text-[11px]">1. Beli Grosir Per Apa?</label>
                             <input type="text" id="tambahSatuanBeli" name="satuan_beli" required placeholder="cth: Dus / Slop / Karung" 
                                    value="Dus"
+<<<<<<< HEAD
                                    list="satuanBeliOptions"
+=======
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                                    oninput="hitungSimulasiTambah()"
                                    class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-white focus:outline-none font-medium">
                             <span class="text-[9px] text-gray-500">Wadah saat beli di agen</span>
@@ -365,7 +394,10 @@
                             <label class="block text-gray-700 mb-1 font-bold text-[11px]">3. Dijual Ecer Per Apa?</label>
                             <input type="text" id="tambahSatuanJual" name="satuan_jual" required placeholder="cth: Bungkus / Pcs / Kg" 
                                    value="Bungkus"
+<<<<<<< HEAD
                                    list="satuanJualOptions"
+=======
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                                    oninput="hitungSimulasiTambah()"
                                    class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-white focus:outline-none font-medium">
                             <span class="text-[9px] text-gray-500">Nama satuan saat kasir</span>
@@ -394,6 +426,7 @@
                 </div>
 
                 <!-- Stok Awal yang Ada di Warung Saat Ini -->
+<<<<<<< HEAD
                 <div class="border-t border-gray-200 pt-3 space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <span class="font-bold text-gray-800 flex items-center gap-1.5">
@@ -419,12 +452,29 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
                             <label id="lblStokAwal" class="block text-gray-600 mb-1 font-semibold">Jumlah Dus yang Ada</label>
+=======
+                <div class="border-t border-gray-200 pt-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-gray-800 flex items-center gap-1.5">
+                            <i data-lucide="package-check" class="w-4 h-4 text-brand-700"></i>
+                            Punya Stok di Warung Sekarang? (Boleh dikosongkan)
+                        </span>
+                        <span class="text-[10px] text-gray-400">Opsional</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label id="lblStokAwal" class="block text-gray-600 mb-1 font-semibold">Jumlah Kulakan yang Ada</label>
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                             <input type="number" id="tambahStokAwalBeli" name="stok_awal_beli" min="0" placeholder="cth: 2" 
                                    oninput="hitungSimulasiTambah()"
                                    class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-white font-bold">
                         </div>
                         <div>
+<<<<<<< HEAD
                             <label id="lblHargaBeliAwal" class="block text-gray-600 mb-1 font-semibold">Total Modal Stok Awal (Rp)</label>
+=======
+                            <label class="block text-gray-600 mb-1 font-semibold">Total Uang Kulakan (Rp)</label>
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                             <input type="number" id="tambahHargaBeliAwal" name="harga_beli_awal" min="0" placeholder="cth: 220000" 
                                    oninput="hitungSimulasiTambah()"
                                    class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-white font-bold">
@@ -507,6 +557,7 @@
                     <p id="restockCurrentAvg" class="text-amber-900 font-bold mt-1 text-[11px]"></p>
                 </div>
 
+<<<<<<< HEAD
                 <!-- Pilihan Mode Restock: Grosir vs Eceran -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200">
                     <span class="font-bold text-gray-700">Cara Masuk Stok:</span>
@@ -526,20 +577,30 @@
                     </div>
                 </div>
 
+=======
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label id="lblQtyBeli" class="block font-bold text-gray-700 mb-1">Jumlah Kulakan Baru *</label>
                         <input type="number" id="inpQtyBeli" name="qty_beli" min="1" required placeholder="cth: 2" 
                                oninput="calcWacSimulation()"
                                class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none font-bold text-sm">
+<<<<<<< HEAD
                         <span id="hintQtyBeli" class="text-xs text-gray-500">Jumlah dus/kemasan grosir yang dibeli</span>
+=======
+                        <span class="text-[10px] text-gray-400">Jumlah dus/kemasan grosir yang dibeli</span>
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                     </div>
                     <div>
                         <label class="block font-bold text-gray-700 mb-1">Total Uang Kulakan (Rp) *</label>
                         <input type="number" id="inpTotalHargaBeli" name="total_harga_beli" min="0" required placeholder="cth: 230000" 
                                oninput="calcWacSimulation()"
                                class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none font-bold text-sm">
+<<<<<<< HEAD
                         <span class="text-xs text-gray-500">Total modal yang Anda bayarkan untuk jumlah di kiri</span>
+=======
+                        <span class="text-[10px] text-gray-400">Total modal yang Anda bayarkan ke agen</span>
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                     </div>
                 </div>
 
@@ -615,7 +676,11 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block font-bold text-gray-700 mb-1">Kategori *</label>
+<<<<<<< HEAD
                         <input type="text" id="editKategori" name="kategori" required list="kategoriOptions"
+=======
+                        <input type="text" id="editKategori" name="kategori" required 
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                                class="w-full px-3 py-2 border border-gray-300 rounded-xl">
                     </div>
                     <div>
@@ -628,7 +693,11 @@
                 <div class="grid grid-cols-3 gap-3">
                     <div>
                         <label class="block text-gray-600 mb-1 font-semibold">Satuan Beli</label>
+<<<<<<< HEAD
                         <input type="text" id="editSatuanBeli" name="satuan_beli" required list="satuanBeliOptions" class="w-full px-3 py-2 border border-gray-300 rounded-xl">
+=======
+                        <input type="text" id="editSatuanBeli" name="satuan_beli" required class="w-full px-3 py-2 border border-gray-300 rounded-xl">
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                     </div>
                     <div>
                         <label class="block text-gray-600 mb-1 font-semibold">Konversi</label>
@@ -636,7 +705,11 @@
                     </div>
                     <div>
                         <label class="block text-gray-600 mb-1 font-semibold">Satuan Jual</label>
+<<<<<<< HEAD
                         <input type="text" id="editSatuanJual" name="satuan_jual" required list="satuanJualOptions" class="w-full px-3 py-2 border border-gray-300 rounded-xl">
+=======
+                        <input type="text" id="editSatuanJual" name="satuan_jual" required class="w-full px-3 py-2 border border-gray-300 rounded-xl">
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                     </div>
                 </div>
 
@@ -670,6 +743,7 @@
     // Global variable for restock modal calculation
     let currentBarang = null;
 
+<<<<<<< HEAD
     function peringatanTidakBisaHapus(nama, jumlahTrx) {
         alert(
             `⚠️ PERINGATAN: Barang "${nama}" TIDAK BISA DIHAPUS!\n\n` +
@@ -678,6 +752,8 @@
         );
     }
 
+=======
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
     function openTambahModal() {
         document.getElementById('modalTambah').classList.remove('hidden');
         hitungSimulasiTambah();
@@ -693,6 +769,7 @@
         const hargaJual = parseFloat(document.getElementById('tambahHargaJual').value) || 0;
         const stokBeli = parseFloat(document.getElementById('tambahStokAwalBeli').value) || 0;
         const totalModalBeli = parseFloat(document.getElementById('tambahHargaBeliAwal').value) || 0;
+<<<<<<< HEAD
         const modeEl = document.querySelector('input[name="stok_awal_mode"]:checked');
         const mode = modeEl ? modeEl.value : 'grosir';
 
@@ -706,6 +783,14 @@
         document.getElementById('lblStokAwal').innerText = mode === 'eceran'
             ? `Jumlah ${satuanJual} (Eceran) yang Ada`
             : `Jumlah ${satuanBeli} (Grosir) yang Ada`;
+=======
+
+        const totalEcer = stokBeli * konversi;
+        const modalPerEcer = totalEcer > 0 ? (totalModalBeli / totalEcer) : 0;
+        const untungPerEcer = hargaJual - modalPerEcer;
+
+        document.getElementById('lblStokAwal').innerText = `Jumlah ${satuanBeli} yang Ada`;
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
         document.getElementById('previewTotalStok').innerText = `${totalEcer.toLocaleString('id-ID')} ${satuanJual}`;
         document.getElementById('previewModalEcer').innerText = totalModalBeli > 0 
             ? `Rp ${Math.round(modalPerEcer).toLocaleString('id-ID')} / ${satuanJual}`
@@ -724,12 +809,18 @@
         }
     }
 
+<<<<<<< HEAD
     function openRestockModal(id, nama, satuanBeli, satuanJual, konversi, avgCost, stokTotal = 0) {
         currentBarang = { id, nama, satuanBeli, satuanJual, konversi, avgCost, stokTotal };
+=======
+    function openRestockModal(id, nama, satuanBeli, satuanJual, konversi, avgCost) {
+        currentBarang = { id, nama, satuanBeli, satuanJual, konversi, avgCost };
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
         const form = document.getElementById('formRestock');
         form.action = `/barang/${id}/restock`;
 
         document.getElementById('restockNamaBarang').innerText = nama;
+<<<<<<< HEAD
         document.getElementById('restockInfoKonversi').innerText = `1 ${satuanBeli} = ${konversi} ${satuanJual} (Stok saat ini: ${stokTotal} ${satuanJual})`;
         document.getElementById('restockCurrentAvg').innerText = `Modal WAC saat ini: Rp ${avgCost.toLocaleString('id-ID')} / ${satuanJual}`;
         document.getElementById('pillRestockGrosir').innerText = `Grosir (${satuanBeli})`;
@@ -738,6 +829,11 @@
         // Reset ke grosir default
         document.getElementById('restockModeGrosir').checked = true;
         updateRestockModeUI();
+=======
+        document.getElementById('restockInfoKonversi').innerText = `1 ${satuanBeli} = ${konversi} ${satuanJual}`;
+        document.getElementById('restockCurrentAvg').innerText = `Modal WAC saat ini: Rp ${avgCost.toLocaleString('id-ID')} / ${satuanJual}`;
+        document.getElementById('lblQtyBeli').innerText = `Jumlah Beli (${satuanBeli}) *`;
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
 
         document.getElementById('inpQtyBeli').value = '';
         document.getElementById('inpTotalHargaBeli').value = '';
@@ -746,6 +842,7 @@
         document.getElementById('modalRestock').classList.remove('hidden');
     }
 
+<<<<<<< HEAD
     function updateRestockModeUI() {
         if (!currentBarang) return;
         const isEceran = document.getElementById('restockModeEceran').checked;
@@ -759,6 +856,8 @@
         calcWacSimulation();
     }
 
+=======
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
     function closeRestockModal() {
         document.getElementById('modalRestock').classList.add('hidden');
     }
@@ -767,6 +866,7 @@
         if (!currentBarang) return;
         const qtyBeli = parseFloat(document.getElementById('inpQtyBeli').value) || 0;
         const totalHarga = parseFloat(document.getElementById('inpTotalHargaBeli').value) || 0;
+<<<<<<< HEAD
         const isEceran = document.getElementById('restockModeEceran').checked;
 
         if (qtyBeli > 0 && totalHarga >= 0 && document.getElementById('inpTotalHargaBeli').value !== '') {
@@ -780,6 +880,18 @@
             document.getElementById('simulDiterima').innerText = `${qtyDiterima.toLocaleString('id-ID')} ${currentBarang.satuanJual}`;
             document.getElementById('simulBatchCost').innerText = `Rp ${Math.round(batchCost).toLocaleString('id-ID')} / ${currentBarang.satuanJual}`;
             document.getElementById('simulNewWac').innerText = `Rp ${Math.round(newWac).toLocaleString('id-ID')} / ${currentBarang.satuanJual}`;
+=======
+
+        if (qtyBeli > 0 && totalHarga > 0) {
+            const qtyDiterima = qtyBeli * currentBarang.konversi;
+            const batchCost = totalHarga / qtyDiterima;
+
+            document.getElementById('simulDiterima').innerText = `${qtyDiterima} ${currentBarang.satuanJual}`;
+            document.getElementById('simulBatchCost').innerText = `Rp ${Math.round(batchCost).toLocaleString('id-ID')} / ${currentBarang.satuanJual}`;
+            
+            // Perkiraan WAC baru (asumsi stok saat ini ada)
+            document.getElementById('simulNewWac').innerText = `Rp ${Math.round(batchCost).toLocaleString('id-ID')} / ${currentBarang.satuanJual}`;
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
 
             document.getElementById('boxWacSimulasi').classList.remove('hidden');
         } else {

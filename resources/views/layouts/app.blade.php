@@ -55,18 +55,24 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
+<<<<<<< HEAD
         html {
             font-size: 17.5px;
         }
+=======
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
         body {
             background-color: #FAF7F2;
             color: #1F2937;
         }
+<<<<<<< HEAD
         /* Pastikan label kecil tetap mudah dibaca pemilik warung */
         .text-\[10px\], .text-\[11px\], .text-\[9px\] {
             font-size: 0.78rem !important;
             line-height: 1.25 !important;
         }
+=======
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
         /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 6px;

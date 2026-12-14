@@ -65,6 +65,7 @@ class Barang extends Model
 
     /**
      * Eksekusi Restock menggunakan formula Weighted Average Cost (WAC)
+<<<<<<< HEAD
      * dan catat batch baru untuk antrian FEFO.
      * $modeInput: 'grosir' (dikalikan konversi_qty) atau 'eceran' (langsung satuan jual).
      */
@@ -74,6 +75,14 @@ class Barang extends Model
             $isEceran = $modeInput === 'eceran';
             $qtyDiterima = $isEceran ? $qtyBeli : ($qtyBeli * $this->konversi_qty);
             $satuanDicatat = $isEceran ? $this->satuan_jual : $this->satuan_beli;
+=======
+     * dan catat batch baru untuk antrian FEFO
+     */
+    public function executeRestock(int $qtyBeli, float $totalHargaBeli, ?string $tglExpired = null, ?string $supplier = null)
+    {
+        return DB::transaction(function () use ($qtyBeli, $totalHargaBeli, $tglExpired, $supplier) {
+            $qtyDiterima = $qtyBeli * $this->konversi_qty;
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
             $modalPerSatuanJual = $qtyDiterima > 0 ? ($totalHargaBeli / $qtyDiterima) : 0;
 
             $oldStok = $this->batches()->sum('qty_sisa');
@@ -111,7 +120,11 @@ class Barang extends Model
                 'batch_id' => $batch->id,
                 'tgl_restock' => now(),
                 'qty_beli' => $qtyBeli,
+<<<<<<< HEAD
                 'satuan_beli' => $satuanDicatat,
+=======
+                'satuan_beli' => $this->satuan_beli,
+>>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
                 'total_qty_diterima' => $qtyDiterima,
                 'total_harga_beli' => $totalHargaBeli,
                 'harga_beli_per_satuan' => round($modalPerSatuanJual, 2),
