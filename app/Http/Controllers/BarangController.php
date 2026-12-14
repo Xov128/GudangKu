@@ -17,12 +17,8 @@ class BarangController extends Controller
         $userId = Auth::id();
         $query = Barang::where('user_id', $userId)
             ->where('is_active', true)
-<<<<<<< HEAD
             ->with(['activeBatches'])
             ->withCount('penjualanItems');
-=======
-            ->with(['activeBatches']);
->>>>>>> 646f7591cf23af873ff49f5e03c4fe6d39058687
 
         if ($request->filled('search')) {
             $search = $request->search;
